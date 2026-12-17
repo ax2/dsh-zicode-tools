@@ -112,6 +112,7 @@ Host 半边通过 `ctx.tools.register` 注册一个工具，供 Agent 直接计�
 | beancookie/awesome-dsh-plugin | [PR #355](https://github.com/beancookie/awesome-dsh-plugin/pull/355) |
 | Alex-Yanggg/awesome-DSH-plugin | [PR #221](https://github.com/Alex-Yanggg/awesome-DSH-plugin/pull/221) |
 | cccakeee/awesome-dsh-plugins（3132 条核验目录 + deepseekharnessplugins.com） | [Issue #106](https://github.com/cccakeee/awesome-dsh-plugins/issues/106) |
+| ZASENJC/dsh-plugins-store（dshmk.com，topic 自动收录） | [Issue #16](https://github.com/ZASENJC/dsh-plugins-store/issues/16)（申请补充同步到 0.5.1） |
 | dshhub.org | [Issue #120](https://github.com/coderPerseus/dsh-hub/issues/120)（自动页已存在，申请刷新到 0.5.1） |
 | deepseekplugin.store | [Issue #331](https://github.com/Ericwong5021/deepseek-plugin-store/issues/331) → [PR #332](https://github.com/Ericwong5021/deepseek-plugin-store/pull/332) |
 
