@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "zicode 开发工具箱",
-    "description": "zicode 开发工具箱：侧栏底部入口，点开二级菜单直接选常用工具（默认 6 个，可按使用频率或手动排序，数量可调）；完整面板含 14 个工具与「关于 zicode」页，页脚显示 www.zicode.com 和公众号二维码，并内置 GitHub 仓库与 Star 入口。工具包括 JSON、编码转换、密码生成、正则测试、时间戳、颜色、ASCII、哈希、UUID、文本对比、URL 解析、文本工具、JWT 解码、Cron 解析。全部在浏览器本地计算，不联网、不读取会话内容。",
+    "description": "zicode 开发工具箱：侧栏入口 + 二级菜单、设置分区、聊天选区「用工具箱打开」与输入框快捷按钮。20 个本地开发工具：JSON（含 YAML/TOML/CSV/TS 类型、JSONPath、Schema 校验）、编码、密码、正则、时间戳、颜色（含 WCAG 对比度）、ASCII、哈希（HMAC/文件/比对）、UUID v4/v7/ULID/NanoID、文本对比、URL、文本工具、JWT 解码与本地签名校验、Cron、CIDR 子网、cURL 转代码、Markdown 表格互转、.env 解析、Token 估算、二维码生成与识别。浏览器内计算，不联网、不读会话；Host 另有只读工具 zicode_toolbox。",
     "detail": "docs/DETAIL.md"
   }
 }

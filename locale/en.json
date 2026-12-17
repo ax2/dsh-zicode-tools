@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "zicode Developer toolbox",
-    "description": "The zicode developer toolbox: a sidebar-foot menu that opens a second-level list of your most-used tools (6 by default, adjustable, ordered by usage or manually), plus a full 14-tool panel with an About zicode page, www.zicode.com plus the WeChat official-account QR in the footer, and GitHub repository / star entry points. Tools: JSON, encoding, password generator, regex tester, timestamps, color, ASCII, hashes, UUID, text diff, URL parser, text tools, JWT decoder and cron parser. Everything runs locally in the browser; nothing is sent over the network or read from the session.",
+    "description": "The zicode developer toolbox: sidebar-foot menu with a second-level list, a Settings section, an 'Open in toolbox' chat text-selection action, and a composer toolbar button. 20 local tools: JSON (YAML/TOML/CSV export & import, TypeScript types, JSONPath subset, JSON Schema subset), encoding, password generator, regex tester, timestamps, color (OKLCH + WCAG contrast), ASCII, hashing (HMAC, files, compare), UUID v4/v7 + ULID/NanoID, text diff (unified diff), URL parser, text tools, JWT decode with local HS/RS/ES signature verification, cron (5/6 fields, names, UTC), CIDR subnet, cURL to fetch/axios/Python, Markdown table ↔ JSON/CSV, dotenv, token estimate (heuristic, not a tokenizer), and QR generate/scan. Everything in the browser is local; the Host half adds one read-only tool, zicode_toolbox.",
     "detail": "docs/DETAIL.md"
   }
 }

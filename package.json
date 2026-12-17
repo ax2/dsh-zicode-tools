@@ -1,7 +1,7 @@
 {
   "name": "dsh-zicode-tools",
-  "version": "0.4.0",
-  "description": "Developer toolbox for DeepSeek Harness: a sidebar menu plus a 14-tool panel (JSON, encoding, password, regex, timestamp, color, ASCII, hashes, UUID, diff, URL, text, JWT, cron) that runs entirely in the browser.",
+  "version": "0.5.0",
+  "description": "Developer toolbox for DeepSeek Harness: a sidebar menu, settings page and chat-selection action with 20 local tools (JSON/YAML/TOML/CSV, encoding, hashing, password, regex, timestamp, color, ASCII, UUID, diff, URL, text, JWT, cron, CIDR, cURL, Markdown tables, QR, dotenv, token estimate).",
   "type": "module",
   "license": "MIT",
   "author": "ax2",
@@ -24,7 +24,14 @@
     "base64",
     "json",
     "password",
-    "color"
+    "color",
+    "jwt",
+    "cron",
+    "cidr",
+    "curl",
+    "qrcode",
+    "dotenv",
+    "token"
   ],
   "exports": {
     ".": "./index.js",
@@ -34,7 +41,11 @@
   },
   "scripts": {
     "check": "node --check index.js && node --check client.js",
-    "test": "node test/smoke.mjs"
+    "test": "node test/smoke.mjs && node test/host.mjs",
+    "vendor": "node scripts/embed-vendor.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
   },
   "files": [
     "index.js",
@@ -43,8 +54,11 @@
     "locale/*.json",
     "docs",
     "assets",
+    "scripts",
+    "vendor",
     "icon.svg",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "dsh": {
