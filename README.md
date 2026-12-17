@@ -13,6 +13,8 @@
 
 更多界面预览见 [docs/screenshots](docs/screenshots/README.md)（JSON、JWT 本地验签、CIDR、二维码、设置页）。
 
+深度文章（公众号稿）：[从「创造模式」到一个 20 合 1 的 DSH 插件](articles/dsh-plugin-development.md)（含 GIF 与 2026-12 热门插件数据）。
+
 ## 入口
 
 | 入口 | 位置 | 说明 |

@@ -11,5 +11,7 @@ not captures of an entire DSH window.
 - `toolbox-cidr.png` — CIDR / subnet calculator
 - `toolbox-qr.png` — QR code generation
 - `settings.png` — Settings → Developer toolbox
+- `demo-json.gif` — JSON typing → format → result animation
+- `demo-jwt.gif` — JWT token → local key entry → "signature valid" animation
 
 The harness lives outside the plugin runtime and is not shipped.
