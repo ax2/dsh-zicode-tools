@@ -101,6 +101,21 @@ Host 半边通过 `ctx.tools.register` 注册一个工具，供 Agent 直接计�
 - 二级菜单底部有 **GitHub / Star…** 入口；「关于 zicode」页有 GitHub 仓库、复制链接和 **Star 这个项目** 按钮。
 - 如果这个工具箱帮到你，欢迎在 GitHub 点个 Star。
 
+## 收录与推广 / Listings
+
+以下提交均为公开记录，状态以各链接为准：
+
+| 渠道 | 提交 |
+| --- | --- |
+| awesome-dsh-plugin（awesome-dsh-plugin.com、dsh-market 与 Discover 索引的数据源） | [PR #23861](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/23861) |
+| kejixiaoliang/awesome-dsh-plugins | [PR #297](https://github.com/kejixiaoliang/awesome-dsh-plugins/pull/297) |
+| beancookie/awesome-dsh-plugin | [PR #355](https://github.com/beancookie/awesome-dsh-plugin/pull/355) |
+| Alex-Yanggg/awesome-DSH-plugin | [PR #221](https://github.com/Alex-Yanggg/awesome-DSH-plugin/pull/221) |
+| dshhub.org | [Issue #120](https://github.com/coderPerseus/dsh-hub/issues/120)（自动页已存在，申请刷新到 0.5.1） |
+| deepseekplugin.store | [Issue #331](https://github.com/Ericwong5021/deepseek-plugin-store/issues/331) → [PR #332](https://github.com/Ericwong5021/deepseek-plugin-store/pull/332) |
+
+市场展示素材见 [screenshots.json](screenshots.json)、[docs/screenshots](docs/screenshots/README.md) 与 [assets/icon-256.png](assets/icon-256.png)。
+
 ## 安装
 
 ### 桌面版
