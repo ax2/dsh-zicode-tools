@@ -15,3 +15,12 @@ not captures of an entire DSH window.
 - `demo-jwt.gif` — JWT token → local key entry → "signature valid" animation
 
 The harness lives outside the plugin runtime and is not shipped.
+
+## Real DSH 0.3.0-rc.3 desktop screenshots
+
+These four images are cropped from the actual DSH window (dark theme):
+
+- `dsh-entry-menu.png` — bottom-left Developer toolbox menu
+- `dsh-entry-settings.png` — Settings → 菜单设置 (the plugin's settings section)
+- `dsh-entry-button.png` — the bottom-left entry in the sidebar
+- `dsh-entry-composer.png` — the toolbox button in the composer toolbar

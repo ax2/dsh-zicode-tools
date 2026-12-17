@@ -13,15 +13,15 @@
 
 更多界面预览见 [docs/screenshots](docs/screenshots/README.md)（JSON、JWT 本地验签、CIDR、二维码、设置页）。
 
-深度文章（公众号稿）：[从「创造模式」到一个 20 合 1 的 DSH 插件](articles/dsh-plugin-development.md)（含 GIF 与 2026-12 热门插件数据）。
+公众号文章（已拆成两篇）：[上篇：zicode 开发工具箱](articles/2026-12-17-dsh-zicode-tools-intro/article.md)（插件介绍与真实 DSH 入口截图）；[下篇：DSH 插件开发实战](articles/2026-12-17-dsh-plugin-development/article.md)（模式、UI 槽位、热门插件、发布与推广）。
 
 ## 入口
 
 | 入口 | 位置 | 说明 |
 | --- | --- | --- |
-| 「开发工具箱」菜单 | 左侧栏底部、**设置**按钮正上方 | 点开是二级菜单（标题「zicode 开发工具箱」），直接列出常用工具；侧栏收起时显示为图标 |
+| 「开发工具箱」菜单 | 左侧栏底部、账号入口上方 | 点开是二级菜单（标题「zicode 开发工具箱」），直接列出常用工具；侧栏收起时显示为图标 |
 | 菜单底部 | 菜单内 | 「全部工具…」「菜单设置…」「关于 zicode…」「GitHub / Star…」 |
-| 设置分区 | **设置 → 开发工具箱**（`settings.section`） | 同一个菜单设置页；导航里带工具箱图标 |
+| 设置分区 | **设置 → 菜单设置**（`settings.section`） | 同一个菜单设置页；导航里带工具箱图标 |
 | 聊天选区 | 选中聊天文本后的悬浮胶囊 | 「用工具箱打开」：自动识别 JSON / JWT / URL，其余进文本工具 |
 | 输入框工具行 | 输入框左侧（`conversation.input.left`） | 一个工具箱图标按钮，会话内快捷打开面板 |
 | 完整面板页脚 | 面板底部 | 显示 **www.zicode.com** 链接与公众号二维码缩略图，点二维码进入「关于 zicode」 |

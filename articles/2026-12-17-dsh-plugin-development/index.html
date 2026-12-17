@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek Harness 插件开发实战：从创造模式到发布推广</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0; background: #eef2f0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: #1f2329; line-height: 1.85;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; background: #ffffff; padding: 36px 30px 48px; }
+  h1 { font-size: 27px; line-height: 1.35; margin: 0 0 22px; color: #111827; font-weight: 800; }
+  h2 { font-size: 22px; line-height: 1.4; margin: 1.9em 0 0.85em; color: #1f2329;
+    font-weight: 700; padding-left: 11px; border-left: 4px solid #07C160; }
+  h2.heading-aux { border-left-color: #cfd6dc; color: #5b6168; font-size: 19px; }
+  /* 文末参考资料：比正文小一号 + 斜体，视觉上退到背景（2026-10-17 用户要求） */
+  .aux-body { font-size: 14px; font-style: italic; color: #6b7280; }
+  p.aux-body { line-height: 1.75; }
+  ul.aux-body li, ol.aux-body li { font-size: 14px; font-style: italic; color: #6b7280; }
+  table.aux-body th, table.aux-body td { font-style: italic; color: #6b7280; }
+  h3 { font-size: 18px; line-height: 1.4; margin: 1.5em 0 0.7em; color: #1f2329;
+    font-weight: 700; padding-left: 10px; border-left: 3px solid #d7ddda; }
+  h4 { font-size: 16.5px; line-height: 1.4; margin: 1.3em 0 0.6em; color: #1f2329; font-weight: 700; }
+  p { margin: 0 0 16px; font-size: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14.5px; }
+  th { background: #f2fbf6; color: #16583c; text-align: left; font-weight: 700; }
+  th, td { border: 1px solid #e3ebe6; padding: 9px 11px; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafcfb; }
+  blockquote { margin: 18px 0; padding: 12px 18px; background: #f8fafc;
+    border-left: 4px solid #94a3b8; color: #475569; font-size: 15.5px; border-radius: 8px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { font-size: 15px; margin: 8px 0; }
+  code { background: #f1f5f9; padding: 1px 6px; border-radius: 5px;
+    font-family: "SFMono-Regular", Consolas, monospace; font-size: 14px; color: #0f766e; }
+  pre { background: #0f1720; color: #d7e5e0; padding: 14px 16px; border-radius: 10px;
+    overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+  pre code { background: none; color: inherit; padding: 0; }
+  img.diagram { width: 100%; height: auto; border-radius: 10px;
+    margin: 18px 0; border: 1px solid #e5e7eb; }
+  a { color: #0f766e; }
+  strong { color: #065f46; }
+  .footer { margin-top: 30px; padding-top: 18px; border-top: 1px solid #eef0ee;
+    font-size: 13px; color: #9ca3af; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>DeepSeek Harness 插件开发实战：从创造模式到发布推广</h1>
+
+<blockquote>
+<p>上篇《zicode 开发工具箱：20 个本地开发工具装进 DeepSeek Harness》介绍了插件本身。这篇换到开发者的视角：模式怎么选、插件能做什么、UI 入口在哪、现在流行什么，以及一个插件从 0 到 0.5.1 的完整复盘。</p>
+</blockquote>
+<img class="diagram" src="images/toolbox-json.png" alt="zicode 开发工具箱的 JSON 工具界面">
+<h2>创造模式 vs 标准模式：差别不只是「多几个工具」</h2>
+<p>在 DSH 里新建任务时，选完模型，还要选一个 <strong>Agent 预设（preset）</strong>：一份「用哪些插件、用什么提示词」的清单。同一个模型，换个预设，就是一个不同的工作方式。</p>
+<p>DSH 0.3.0-rc.3 内置的模式里，和写插件最相关的是这两个：</p>
+<table>
+<thead><tr><th></th><th>标准模式</th><th>创造模式</th></tr></thead>
+<tbody>
+<tr><td>官方说明里的定位</td><td>日常编程、文件处理、资料整理</td><td>专注于定制 DSH</td></tr>
+<tr><td>能做什么</td><td>直接调用工具读写文件、检索、执行终端命令；包含 Skills、计划、目标、子 Agent、工作流、插件管理、只读运行时检查、上下文压缩</td><td>与标准模式共用只读运行时检查和 <code>dsh-doc</code> 指引；可以创建插件来添加能力或界面，也可以创建预设来组合工具和提示词</td></tr>
+<tr><td>结果怎么生效</td><td>修改代码或文件</td><td>让 Agent 完成安装并验证；插件可能即时加载，也可能需要重启；新建的预设在新任务里选择</td></tr>
+</tbody>
+</table>
+<p>上面这几句来自 DSH 0.3.0-rc.3 的「模式说明」原文。DSH 里还有 PTC、极简、聊天等模式，这里只比较和插件开发最密切的两个。</p>
+<p>我又翻了本机安装包里的预设源码（同样是 0.3.0-rc.3），看到两件事：</p>
+<ul>
+<li>标准预设的 id 是 <code>standard</code>，创造预设的 id 是 <code>cordis</code>；两者共享绝大多数工具行。<code>tool-cordis</code>（只读运行时检查）和 <code>dsh-doc</code> 指引，两边都有。</li>
+<li>创造模式的人设里多了一句 “You help the user customize DeepSeek Harness itself.”（你帮助用户定制 DeepSeek Harness 本身）；在有 <code>profileContext</code> 时，它还会启用 <code>plugin_market</code> 工具（标准预设里这一行是禁用的）；两个 skill 的白名单也略有不同。</li>
+</ul>
+<p>所以别被名字骗了：<strong>创造模式不是一个单独的插件 IDE，也不是标准模式的「高级版」</strong>。改变的是任务目标、文档和工具上下文，让 Agent 的注意力放在「改 DSH 自己」这件事上。</p>
+<p>写插件时它更顺手的原因，主要是四点：</p>
+<ol>
+<li><strong>角色设定明确</strong>：Agent 知道自己在帮你定制 DSH，而不是顺手写个脚本。</li>
+<li><strong>有 dsh-doc 这条文档路径</strong>：引导 Agent 用运行时检查、已安装文档、包源码找事实，而不是靠旧博客猜槽位名。</li>
+<li><strong>有只读运行时检查和插件管理工具</strong>：能查 Service、Event、Config、Runtime、Tool 和当前页面的 Slot 与主题 token；能写、能装、还能验证。</li>
+<li><strong>官方帮助明确建议</strong>：要求 Agent「完成安装并验证实际效果」。</li>
+</ol>
+<p>当然，标准模式也能写插件。真正决定结果的是需求、入口和验收有没有说清楚。在创造模式里，可以直接用下面这个模板：</p>
+<pre><code class="language-text">新建任务 → 选择「创造模式」。
+帮我写一个 DSH 插件：&lt;名字&gt;。
+要解决的问题：&lt;一句话&gt;。
+交互入口：&lt;侧栏底部 / 设置页 / 输入框左侧 / 聊天选区…&gt;。
+验收标准：&lt;能做什么；关闭再打开；刷新后；异常输入&gt;。
+约束：&lt;只读 / 不联网 / 不读取会话 / 不改哪些文件&gt;。
+请先检查当前 DSH 版本、已有插件和槽位，再实现、安装，并验证入口真的可用。
+最后告诉我改了哪些文件、如何卸载回滚、是否需要重启。</code></pre>
+<p>还有一个容易忽略的点：<strong>模式选择不等于权限设置</strong>。模式决定 Agent 拿了哪些工具、用什么提示行事；能不能写文件、跑命令，仍受 DSH 的权限和审批约束。</p>
+<h2>DSH 插件能干什么？</h2>
+<p>DSH 的插件是一个 Cordis 模块：导出 <code>apply(ctx)</code>，通过 <code>ctx</code> 注册能力；需要别的服务，就写 <code>export const inject = ['tools']</code>。注册的东西在插件卸载时会自动清理；需要手动收尾（连接、定时器等）就放进 <code>ctx.effect(() =&gt; cleanup)</code>。</p>
+<p>从「一个插件能加什么」看，大致是这些方向：</p>
+<ul>
+<li><strong>给 Agent 加工具</strong>：用 <code>ctx.tools.register()</code> 注册带参数 schema、返回值和展示方式的新工具。文件、终端、搜索、子 Agent，本质上都是这种插件。</li>
+<li><strong>接模型或 provider</strong>：通过 LLM 适配器接入新的模型、账号或协议。</li>
+<li><strong>改运行流程</strong>：监听工具执行前后、模型请求、系统提示词组装等事件，做拦截、改写、放行或补充上下文；更强的拦法还有 <code>guard</code>。</li>
+<li><strong>提供服务和状态</strong>：注册 Service 给别的插件用；提供设置、存储、会话投影、凭据能力。</li>
+<li><strong>加界面</strong>：往 DSH 的各个「槽位」注册 React 组件，做侧栏入口、设置页、输入框按钮、工具卡片、弹窗、右键菜单。</li>
+<li><strong>创造新模式、接 MCP / 技能、其它体验</strong>：Agent 预设本身是插件；挂 MCP 服务器、提供 Skill 也是插件；主题、快捷键、命令、通知同样如此。</li>
+</ul>
+<p>记住一个结构就够了：</p>
+<pre><code class="language-text">package.json（dsh.bundle.patch）
+  └─ cordis.patch.yml（insert / 覆盖插件行）
+       ├─ Host 插件 → ctx.tools / 事件 / Service / 存储
+       └─ Client 插件 → slots（React UI）+ 快捷键 + 多语言</code></pre>
+<h2>想加 UI，能加在哪里？</h2>
+<p>DSH 的界面扩展不是塞 iframe。它是一套 React 槽位系统：在 Client 模块里把组件注册进某个 slot，宿主页面在那个位置渲染它。一个最小的注册长这样：</p>
+<pre><code class="language-js">ctx.slots.inject('settings.section', () =&gt; ctx.slots.register({
+  name: 'settings.section',
+  id: 'zicode-tools',
+  order: 100,
+  label: () =&gt; translate('settings.title'),
+}, SettingsSection))</code></pre>
+<p><code>inject</code> 让注册跟着「槽位的归属」走：拥有者卸载，你的注册也会被移除。不要越过槽位去改别的插件的 DOM。0.3.0-rc.3 的 slot 目录有一百多个槽位，常见入口有：</p>
+<table>
+<thead><tr><th>入口场景</th><th>槽位</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>侧栏底部常驻按钮</td><td><code>sidebar.footer.action</code></td><td>在账号/设置入口旁边，适合工具箱入口</td></tr>
+<tr><td>整窗浮层或弹窗</td><td><code>shell.overlay</code></td><td>盖在所有列之上，不依赖侧栏宽度</td></tr>
+<tr><td>设置页</td><td><code>settings.section</code> + <code>settings.section.icon</code></td><td>单独的设置页面；用同一个 id 注册图标</td></tr>
+<tr><td>输入框工具条</td><td><code>conversation.input.left</code> / <code>conversation.input.right</code></td><td>工具行左右两侧的紧凑控件</td></tr>
+<tr><td>输入框下方</td><td><code>conversation.composer.dock</code></td><td>环境型入口，不抢输入焦点</td></tr>
+<tr><td>一条完成回复的操作行</td><td><code>conversation.chat.assistant-actions</code></td><td>对回答做点什么：导出、分享、分析</td></tr>
+<tr><td>文本选区胶囊</td><td><code>conversation.chat.selection-actions</code></td><td>「引用文本」后面的次级动作；owner 提供 <code>readText()</code>、<code>clearSelection()</code>、<code>dismiss()</code></td></tr>
+<tr><td>Markdown 代码块</td><td><code>conversation.chat.markdown.fence</code></td><td>按语言包一层，让代码块可交互</td></tr>
+<tr><td>工具调用卡片</td><td><code>tool.call.toolview</code></td><td>按工具名 key 路由，自定义结果展示</td></tr>
+<tr><td>插件页扩展</td><td><code>plugins.tab</code>、<code>plugins.detail.section</code>、<code>plugins.add.actions</code></td><td>标签页、详情页区块、添加插件后的操作项</td></tr>
+<tr><td>会话右键菜单</td><td><code>contextMenu.content</code></td><td>按 owner 派发的 key 渲染（<code>session</code>、<code>tab</code>）</td></tr>
+<tr><td>会话行悬停按钮</td><td><code>sidebar.workspaces.session.row.action</code></td><td>会话行尾部的快捷动作</td></tr>
+</tbody>
+</table>
+<img class="diagram" src="images/dsh-entry-menu.png" alt="zicode 开发工具箱的侧栏底部菜单，就是 sidebar.footer.action 的例子">
+<img class="diagram" src="images/dsh-entry-settings.png" alt="设置里的菜单设置，是 settings.section 的一个例子">
+<p>几条硬约束：</p>
+<ul>
+<li>槽位名以<strong>当前运行实例</strong>为准，用运行时检查查 Slot 目录，别从旧文章里照抄。</li>
+<li>React 用模块加载器给的 <code>require('react')</code>，不要自己再打一份 React；不要 import DSH 的 Client 内部包。</li>
+<li>样式用 DSH 主题 token（<code>--dsw-alias-*</code> 等），文案走 <code>ctx.locale</code>；这样浅色、深色主题切换时才跟着变。</li>
+<li>给 UI 用 <code>aria-*</code>、键盘焦点，Esc 能关闭。这些不是加分项，是底线。</li>
+</ul>
+<h2>最流行的 DSH 插件（2026-12-17 数据）</h2>
+<p>数据来自 dshmarket.com 首页的 <strong>Most installed</strong> 榜，2026-12-17 抓取：下载量是 npm 近 30 天下载，星数来自同一页面。dshmarket 的生态报告显示，截至 2026-12-16，目录里有 <strong>16,018</strong> 个插件。这些数字只说明「装的人多」，不是安全审计，也不是质量背书。</p>
+<p>我按这份榜去掉已被 DSH 0.3.0-rc.3 内置能力覆盖的、作者或安全信号明显异常的、使用量过小的。按下载量排序，值得先看的 9 个是：</p>
+<table>
+<thead><tr><th>插件</th><th>它做什么</th><th>Stars</th><th>近 30 天下载</th></tr></thead>
+<tbody>
+<tr><td>WNLUO/dsh-mobile-plugin</td><td>用手机/平板访问 DSH：会话、工作区、审批、文件管理</td><td>969</td><td>11,732,329</td></tr>
+<tr><td>ranxianglei/billion-context</td><td>长上下文压缩，少花 token，撑更长会话</td><td>9,427</td><td>4,023,926</td></tr>
+<tr><td>bowenliang123/dsh-context</td><td>上下文洞察：token、缓存、工具加载、活动热力图</td><td>5,622</td><td>687,099</td></tr>
+<tr><td>flymysql/dsh-remote</td><td>通过 SSH 用远程工作区：文件、终端、Git、构建</td><td>448</td><td>577,591</td></tr>
+<tr><td>lijiaqi-AI-Product-Manager/dsh-agent-compare</td><td>2–6 个回答/文件/网页并排比较，盲选后采用</td><td>582</td><td>520,156</td></tr>
+<tr><td>omdsh-dev/DSH-better-sidebar</td><td>把侧栏做成工作台：文件编辑、终端、Git、子 Agent</td><td>5,497</td><td>414,948</td></tr>
+<tr><td>drscrewdriver/dsh-browser-cdp</td><td>给 Agent 一个可见的、通过 CDP 驱动的浏览器</td><td>79</td><td>407,510</td></tr>
+<tr><td>PC2005-cloud/dsh-pet</td><td>DSH 桌宠：透明动画、状态气泡、互动</td><td>7,254</td><td>392,154</td></tr>
+<tr><td>Han-1413141/dsh-cost-meter</td><td>每个会话、每天花了多少钱，预算与成本监控</td><td>852</td><td>285,105</td></tr>
+</tbody>
+</table>
+<p>排在前面的并不都是「再加一个工具」。让 DSH 上手机、压上下文、看成本、换工作台、做对比——这些用的时候真正会疼的地方，一样能做成热门插件。</p>
+<p>下载量不低、但我没有放进首推表的：</p>
+<ul>
+<li><strong>dsh-windows-mcp</strong>（★3,795，898,531 次/30 天）和 <strong>dsh-windows-parallel-mcp</strong>（★7，342,172 次/30 天）：DSH 0.3.0-rc.3 已经内置 Computer Use / CUA，这台机器上就启用了 Windows provider。第三方 Windows-MCP 桥接不是没用了，但不再是必须装的首选。</li>
+<li><strong>dsh-tokenbank</strong>（★5，719,307 次/30 天）：下载量很高，但只有 5 个 star；dshmarket 的描述还提醒它「HTTP 路由没有 DSH 访问校验，浏览器里打开的网页可能调用它」。热度不等于可以放心装。</li>
+<li>DSH 已内置的终端、文件预览、右侧栏浏览器标签、定时任务、会话统计、上下文压缩等，不再作为必装插件推荐。</li>
+</ul>
+<p>看榜的正确姿势：点进详情页看它最近有没有更新、兼容哪些 DSH 版本、静态扫描标了什么、安装命令是不是 npm 预构建包。先用临时 profile 试，再放进日常环境。</p>
+<h2>从 0 到 0.5.1：zicode 开发工具箱的复盘</h2>
+<p>故事的开头很朴素：我天天在做 JSON 格式化、Base64、时间戳转换、JWT 解码、Cron、子网计算、正则测试……每次都要开网页工具，数据还要贴来贴去。于是想，能不能把这些塞进 DSH，变成一个本地、离线、随手打开的开发工具箱？</p>
+<h3>最小骨架</h3>
+<p><strong>package.json 里要声明 dsh.bundle（必须）和 dsh.client（有界面才需要）。</strong> 这是最常见的坑之一——只写 dsh.client 的包能装，但不会被当作插件激活。</p>
+<pre><code class="language-json">{
+  "name": "dsh-zicode-tools",
+  "version": "0.5.1",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true }
+  },
+  "engines": { "dsh": "^0.3.0-rc.3" }
+}</code></pre>
+<p>（这里省略了 <code>dsh.client.inject</code> 的完整列表。）<code>cordis.patch.yml</code> 只插入一行：</p>
+<pre><code class="language-yaml">- insert:
+    - id: zicode-tools
+      name: dsh-zicode-tools</code></pre>
+<p>Host 半边（<code>index.js</code>）只做一件事：注册一个只读工具 <code>zicode_toolbox</code>，有 <code>transform</code>、<code>hash</code>、<code>cron_next</code>、<code>cidr</code>、<code>jwt_decode</code>、<code>token_estimate</code> 六个 action。它不读文件、不读会话、不联网，<code>inject = ['tools']</code>，用 <code>ctx.effect(() =&gt; ctx.tools.register(TOOL))</code> 注册：</p>
+<pre><code class="language-js">export const inject = ['tools']
+
+export function apply(ctx) {
+  ctx.effect(() =&gt; ctx.tools.register(TOOL))
+}</code></pre>
+<p>Client 半边（<code>client.js</code>）是浏览器模块：用 <code>window.__ModuleLoader__.load({ id, factory(require) { ... } })</code> 注册；React 来自 <code>require('react')</code>。<code>apply</code> 里注册了 <strong>6 个槽位</strong>（侧栏底部菜单、完整面板、设置页、设置图标、聊天选区动作、输入框按钮）、1 个快捷键和 372 个中英文词典 key。</p>
+<h3>只有真做过才知道的坑</h3>
+<p><strong>焦点陷阱不能只看「焦点在不在弹窗里」。</strong> 我们最初的 Esc/Tab 焦点陷阱先判断「焦点在弹窗内才处理」；点一下弹窗里的普通文字，焦点落到 <code>document.body</code>，Esc 就没反应，Tab 也跑出去了。后来改成：弹窗开着就处理 Esc；聚焦点跑出去时，Tab 主动把它拉回第一个可聚焦元素。</p>
+<p><strong>关闭时不卸载，草稿才留得住。</strong> 原来是 <code>if (!open) return null</code>，关一次面板，JSON、JWT、对比里的输入全清空。改成隐藏、保持挂载后输入保住了——但 <code>.zct-backdrop</code> 的 <code>display:flex</code> 会覆盖 <code>hidden</code> 属性，还得显式写 <code>.zct-backdrop[hidden]{display:none}</code>。</p>
+<p><strong>__proto__ 会让 JSON 键排序丢数据。</strong> <code>JSON.parse('{"__proto__":{"a":1},"z":2}')</code> 里的 <code>__proto__</code> 是真实的自有属性；用 <code>sorted[key] = value</code> 排序会被当成原型 setter。我们改成 <code>Object.fromEntries(...)</code> 并补了测试。</p>
+<p><strong>长标签会盖住值。</strong> CIDR 工具沿用了颜色工具的 row，左边标签固定 44px，只够放 HEX、RGB 这种短词，结果「首个可用主机」「可用主机数」压到了值上。单元测试看不出来，渲染出截图才发现。把标签列改成 96px 就好了。</p>
+<img class="diagram" src="images/toolbox-cidr.png" alt="CIDR 工具：标签列后来加宽到了 96px">
+<p><strong>其它几点：</strong>每个工具外套一层 React 错误边界，一个工具抛错只显示错误卡片和「重试」；正则超过 20 万字符停止实时匹配；二维码库 <code>qrcode-generator</code>（MIT）与 <code>jsQR</code>（Apache-2.0）放进 <code>vendor/</code>，保留许可证，再用脚本内联到 <code>client.js</code> — 别人的许可证要留着，别只复制代码。</p>
+<img class="diagram" src="images/toolbox-qr.png" alt="二维码工具：生成与识别都在本地">
+<h3>验证、发布和推广</h3>
+<p>这个插件最终有 2 套测试：<code>test/smoke.mjs</code> 用 React 桩渲染 20 个工具，检查 6 个槽位、快捷键、中英文词典和纯函数；<code>test/host.mjs</code> 测 Host 工具的 6 个 action。CI 还会检查 vendor 重新嵌入后字节一致。版本 0.5.1，MIT 许可，<code>engines.dsh: ^0.3.0-rc.3</code>，没有运行时依赖和安装脚本。npm 包 <code>npm pack --dry-run</code> 为 25 个文件、约 861 kB。</p>
+<p>发布那天的两个细节：<code>npm publish</code> 返回成功后，立刻 <code>npm view</code> 却是 404，npm 提示「正在处理，可能要几分钟」；等几分钟 0.5.1 才在 registry 出现。<strong>发布后要再查一遍版本和 tarball 内容，别只信本地成功提示。</strong></p>
+<p>推广比发布更难。DSH 本身没有内置索引源：要在「插件 → 发现」里看到社区插件，需要开启实验性的「自定义插件索引」并添加第三方索引 URL，比如 <code>https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json</code>。真正分发流量的是社区目录。</p>
+<p>我们做的是：仓库根放 <code>screenshots.json</code>（5 张市场截图）、PNG 图标、中英文 README 和 GitHub Release；向 awesome-dsh-plugin 之类的目录提 PR 或 Issue。写稿时，awesome-dsh-plugin 的收录 PR 已经通过它的 Submission gate，其余 PR/Issue 仍在等待。别把「提交了」当「收录了」。</p>
+<p><strong>如果这个插件对你有用，欢迎到 GitHub 点一个 Star：https://github.com/ax2/dsh-zicode-tools</strong></p>
+
+
+</div>
+</body>
+</html>
