@@ -1,8 +1,17 @@
 # zicode 开发工具箱 · dsh-zicode-tools
 
+[![npm version](https://img.shields.io/npm/v/dsh-zicode-tools.svg)](https://www.npmjs.com/package/dsh-zicode-tools)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-zicode-tools.svg)](https://www.npmjs.com/package/dsh-zicode-tools)
+[![CI](https://github.com/ax2/dsh-zicode-tools/actions/workflows/check.yml/badge.svg)](https://github.com/ax2/dsh-zicode-tools/actions/workflows/check.yml)
+[![license](https://img.shields.io/github/license/ax2/dsh-zicode-tools.svg)](https://github.com/ax2/dsh-zicode-tools/blob/main/LICENSE)
+
+![zicode 开发工具箱：JSON 格式化](docs/screenshots/toolbox-json.png)
+
 给开发者用的 DSH 工具集合：左侧栏底部有「开发工具箱」入口，**设置**里有一个分区，聊天里选中文字可以把内容直接送进工具箱，输入框工具行也有一个快捷按钮；完整面板里有 **20 个工具**、官网与公众号二维码。浏览器里的工具全部本地计算，不联网、不读会话内容；Host 侧另注册了一个只读的确定性工具 `zicode_toolbox`（见下文）。
 
-当前版本：**0.5.0**
+当前版本：**0.5.1**
+
+更多界面预览见 [docs/screenshots](docs/screenshots/README.md)（JSON、JWT 本地验签、CIDR、二维码、设置页）。
 
 ## 入口
 
@@ -173,7 +182,7 @@ npm run vendor  # 改了 vendor/ 后重新嵌入 client.js
 
 ## English
 
-A local-first developer toolbox for DeepSeek Harness **0.5.0**. Entry points: the sidebar-foot **Developer toolbox** menu with a second-level list of most-used tools (6 by default, adjustable, ordered by usage or manually, favoritable), a **Settings → Developer toolbox** section, an "Open in toolbox" action in the chat text-selection pill, a composer toolbar button, and `Alt+Shift+Z` (`Ctrl+Alt+Z` on the web). The full panel has 20 tools: JSON (format, validate, YAML/TOML/CSV export & import, TypeScript types, JSONPath subset, JSON Schema subset), encoding, password generator, regex tester, timestamps, color (OKLCH + WCAG contrast), ASCII, hashing (HMAC, files, compare), UUID v4/v7 + ULID/NanoID, text diff (unified diff), URL parsing, text tools, JWT decode with local HS/RS/ES signature verification, cron (5/6 fields, names, UTC), CIDR, cURL → fetch/axios/Python, Markdown table ↔ JSON/CSV, dotenv, token estimate (heuristic, not a tokenizer) and QR generate/scan. Everything in the browser runs locally; the Host half registers one read-only tool, `zicode_toolbox`, for deterministic helpers (transform, hash, cron_next, cidr, jwt_decode, token_estimate). Compatible with DSH `^0.3.0-rc.3`.
+A local-first developer toolbox for DeepSeek Harness **0.5.1**. Entry points: the sidebar-foot **Developer toolbox** menu with a second-level list of most-used tools (6 by default, adjustable, ordered by usage or manually, favoritable), a **Settings → Developer toolbox** section, an "Open in toolbox" action in the chat text-selection pill, a composer toolbar button, and `Alt+Shift+Z` (`Ctrl+Alt+Z` on the web). The full panel has 20 tools: JSON (format, validate, YAML/TOML/CSV export & import, TypeScript types, JSONPath subset, JSON Schema subset), encoding, password generator, regex tester, timestamps, color (OKLCH + WCAG contrast), ASCII, hashing (HMAC, files, compare), UUID v4/v7 + ULID/NanoID, text diff (unified diff), URL parsing, text tools, JWT decode with local HS/RS/ES signature verification, cron (5/6 fields, names, UTC), CIDR, cURL → fetch/axios/Python, Markdown table ↔ JSON/CSV, dotenv, token estimate (heuristic, not a tokenizer) and QR generate/scan. Everything in the browser runs locally; the Host half registers one read-only tool, `zicode_toolbox`, for deterministic helpers (transform, hash, cron_next, cidr, jwt_decode, token_estimate). Compatible with DSH `^0.3.0-rc.3`.
 
 ## License
 

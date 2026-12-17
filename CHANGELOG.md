@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1 — 2026-12-17
+
+### Fixed
+
+- Value-row labels in CIDR, JWT and hash results no longer overlap their
+  values (the label column is wide enough for longer names).
+
+### Promotion / metadata
+
+- Added `screenshots.json` and five UI previews under `docs/screenshots/`
+  (JSON, JWT verification, CIDR, QR, Settings).
+- Added npm / downloads / CI / license badges and a hero preview to the README.
+- Marketplace listings: see the “Marketplace listings” section in the README.
+
 ## 0.5.0 — 2026-12-17
 
 ### Fixed

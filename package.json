@@ -1,6 +1,6 @@
 {
   "name": "dsh-zicode-tools",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Developer toolbox for DeepSeek Harness: a sidebar menu, settings page and chat-selection action with 20 local tools (JSON/YAML/TOML/CSV, encoding, hashing, password, regex, timestamp, color, ASCII, UUID, diff, URL, text, JWT, cron, CIDR, cURL, Markdown tables, QR, dotenv, token estimate).",
   "type": "module",
   "license": "MIT",
@@ -59,7 +59,8 @@
     "icon.svg",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "screenshots.json"
   ],
   "dsh": {
     "bundle": {

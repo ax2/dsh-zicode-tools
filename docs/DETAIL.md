@@ -1,8 +1,20 @@
 ![The Zicode toolbox panel](preview.svg)
 
-# zicode 开发工具箱 0.5.0
+# zicode 开发工具箱 0.5.1
 
 20 个本地开发工具，外加 DSH 原生入口与一个只读的 Host 工具。
+
+## 界面预览
+
+![JSON 格式化](screenshots/toolbox-json.png)
+
+![JWT 解码与本地签名校验](screenshots/toolbox-jwt.png)
+
+![CIDR / 子网计算](screenshots/toolbox-cidr.png)
+
+![二维码生成](screenshots/toolbox-qr.png)
+
+![设置 → 开发工具箱](screenshots/settings.png)
 
 ## 入口
 

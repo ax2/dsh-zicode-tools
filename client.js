@@ -12441,7 +12441,7 @@ window.__ModuleLoader__.load({
     const BRAND_SOFTWARE = 'https://www.zicode.com/software/'
     const BRAND_GITHUB = 'https://github.com/ax2/dsh-zicode-tools'
     const BRAND_SITE_LABEL = 'www.zicode.com'
-    const VERSION = '0.5.0'
+    const VERSION = '0.5.1'
 
     /* --------------------------------------------------------------- locale */
 
@@ -17097,7 +17097,7 @@ window.__ModuleLoader__.load({
 .zct-error{margin:0;color:var(--dsw-alias-state-error-primary);font-size:12px}
 .zct-hint-line{margin:0;color:var(--dsw-alias-label-tertiary);font-size:11px}
 .zct-color-line{display:flex;align-items:center;gap:10px}
-.zct-color-key{width:44px;flex:none;font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap}
+.zct-color-key{width:96px;flex:none;font-size:11px;line-height:1.4;color:var(--dsw-alias-label-tertiary);overflow-wrap:anywhere}
 .zct-color-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .zct-color-input{width:38px;height:30px;padding:0;border:0.5px solid var(--dsw-alias-border-l2);border-radius:8px;background:transparent;cursor:pointer;flex:none}
 .zct-swatch{flex:none;position:relative;width:110px;height:110px;border-radius:14px;border:0.5px solid var(--dsw-alias-border-l2);overflow:hidden;background-image:linear-gradient(45deg,rgba(127,127,127,.18) 25%,transparent 25%),linear-gradient(-45deg,rgba(127,127,127,.18) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(127,127,127,.18) 75%),linear-gradient(-45deg,transparent 75%,rgba(127,127,127,.18) 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
