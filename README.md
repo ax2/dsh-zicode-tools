@@ -106,7 +106,7 @@ dsh plugin --profile <profile> add link:/绝对路径/dsh-zicode-tools
 # 或从 GitHub
 dsh plugin --profile <profile> add github:ax2/dsh-zicode-tools
 # npm 上也有这个包
-dsh plugin --profile <profile> add npm:dsh-zicode-tools
+dsh plugin --profile <profile> add dsh-zicode-tools
 ```
 
 ### 声明
